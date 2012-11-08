@@ -1,39 +1,21 @@
-This class is a standard Servlet filter that can be configured in web.xml to wrap all request handling in a org.fishwife.jrugged.PerformanceMonitor class.
+Process for rolling releases of jrugged
 
-= Introduction =
+= Release Process =
 
-This class is a standard Servlet filter that can be configured in web.xml to wrap all request handling in a [http://jrugged.s3.amazonaws.com/jrugged-core-2.2.0/apidocs/org/fishwife/jrugged/PerformanceMonitor.html org.fishwife.jrugged.PerformanceMonitor] class.  In order to get useful access to the statistics, however, it is most convenient to make use of Spring's (`org.springframework.web.filter.DelegatingFilterProxy`) in web.xml and instantiate this filter within a Spring application context. This will allow the JMX annotations inherited from [http://jrugged.s3.amazonaws.com/jrugged-spring-2.2.0/apidocs/org/fishwife/jrugged/spring/PerformanceMonitorBean.html PerformanceMonitorBean] to take effect, with the result that you can get a high-level performance monitor wrapped around all of your application's request handling.
+<nowiki>*Caveat*</nowiki>: Although jrugged is built with [http://maven.apache.org/ Maven], we're not currently set up correctly with SVN integration or repository integration to be able to simply use the [http://maven.apache.org/plugins/maven-release-plugin/ Maven Release Plugin]. Hopefully soon. At any rate, we have to do some things manually right now.
 
-= Details =
-
-Here is a sample configuration if you are using spring and are intersted to get JMX statistics :
-
-Web.xml :-
-<pre>
-    <filter>
-        <filter-name>SystemMonitorFilterForVideo</filter-name>
-        <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
-    </filter>
-    <filter-mapping>
-        <filter-name>SystemMonitorFilterForVideo</filter-name>
-        <url-pattern>/video/*</url-pattern>
-    </filter-mapping>
-    
-    <filter>
-        <filter-name>SystemMonitorFilterForSports</filter-name>
-        <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
-    </filter>
-    <filter-mapping>
-        <filter-name>SystemMonitorFilterForSports</filter-name>
-        <url-pattern>/sports/*</url-pattern>
-    </filter-mapping>
-</pre>
-
-Application-Context.xml :-
-
-<pre>
- <bean id="SystemMonitorFilterForVideo" class="org.fishwife.jrugged.spring.PerformanceMonitorFilter"/> 
- <bean id="SystemMonitorFilterForSports" class="org.fishwife.jrugged.spring.PerformanceMonitorFilter"/> 
-</pre>
-
-That's all. Fire up you application, make a few calls to the path being intercepted by the filters configured and use JConsole (or your favorite JMX tool) to get the statistics.
+# Make sure `mvn verify` completes successfully.
+# Update all the `pom.xml` files to the appropriate ReleaseVersionNumbers (no -SNAPSHOT)
+# Make sure `mvn verify` still works!
+# Check in updated poms.
+# Create the tag by copying the working branch (usually trunk) to the /tags directory with `svn cp`.
+# Update all the `pom.xml` files in the working branch to the next release version (with -SNAPSHOT again).
+# Check in the updated poms; development work can now continue against the working branch.
+# Check out the tag from the /tags directory.
+# Run `mvn package` and upload the appropriate artifacts to the project site on Google code.
+## JAR, apidocs, sources for jrugged-core, jrugged-aspects, jrugged-spring
+## source only for jrugged-examples
+## mark the new JARs as 'Featured'
+# Deploy new Javadoc to the S3 'jrugged' bucket and update links on the [http://code.google.com/p/jrugged/ project homepage].
+# Update the ChangeLog.
+# Send a mail announcing the release to all mailing lists.
