@@ -6,7 +6,7 @@ JRugged 3.x brought about a new way to configure your classes with PerformanceMo
 
 ## Prequisites
 
-You will need JRugged 3.0.5- this may work for earlier versions, but 3.0.5 is recommended.  If you are using Maven, adding the following dependencies to your project's _pom.xml_ should be sufficient:
+You will need JRugged 3.0.3 - this may work for earlier versions, but 3.0.3 is recommended.  If you are using Maven, adding the following dependencies to your project's _pom.xml_ should be sufficient:
 
 
     <dependency>
@@ -25,7 +25,6 @@ You will need JRugged 3.0.5- this may work for earlier versions, but 3.0.5 is re
       <version>3.0.5</version>
     </dependency>
 
-
 It is also assumed you have a Spring application configured, or know how to do so.
 
 Additionally, you will need to enable AspectJ support.  See http://static.springsource.org/spring/docs/3.0.x/spring-framework-reference/html/aop.html section 7.2.1 for more information.
@@ -33,8 +32,6 @@ Additionally, you will need to enable AspectJ support.  See http://static.spring
 ## Details
 
 First, you must create a `PerformanceMonitorBeanFactory` to create and manage your `PerformanceMonitorBean`s.
-
-
 
     <bean name="performanceMonitorBeanFactory" class="org.fishwife.jrugged.spring.PerformanceMonitorBeanFactory" lazy-init="false">
         <property name="packageScanBase" value="..." />
@@ -67,7 +64,7 @@ The properties are as follows:
   </tr>
 </table>
 
-Next, you need to create a `PerformanceMonitorAspect` which will be responsible for proxying any methods annotatied with `@PerformanceMonitor` to run through a `PerformanceMonitor` (Note: the PerformanceMonitor class and annotation have the same name but belong to different packages).  This will require your `PerformanceMonitorBeanFactory`.
+Next, you need to create a `PerformanceMonitorAspect` which will be responsible for proxying any methods annotated with `@PerformanceMonitor` to run through a `PerformanceMonitor` (Note: the PerformanceMonitor class and annotation have the same name but belong to different packages).  This will require your `PerformanceMonitorBeanFactory`.
 
     <bean name="performanceMonitorAspect" class="org.fishwife.jrugged.aspects.PerformanceMonitorAspect">
         <property name="performanceMonitorFactory" ref="performanceMonitorBeanFactory" />
@@ -92,4 +89,5 @@ The value of the `@PerformanceMonitor` is the name of the `PerformanceMonitorBea
 
 ## Caveats
   - Only `@PerformanceMonitor` annotations on classes which exist as beans will be honored
-  - As a result of above, `@PerformanceMonitor` annotations found and precreated when using the package scan method may not be updated unless it is attached to a method on a class which exists as a bean 
+  - As a result of above, `@PerformanceMonitor` annotations found and pre-created when using the package scan method may not be updated unless it is attached to a method on a class which exists as a bean 
+  - Not adding the items in the spring config (Namely the factory and aspect config) will cause the annotation to not work correctly, leading to an empty performance monitor.
