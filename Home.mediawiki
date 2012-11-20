@@ -13,4 +13,4 @@ Check out our [[Examples]] page to get information on the library and how it wor
 
 = Hyperic Wiring =
 
-Check out our new contribution to the project, documentation and configuration files for Hyperic integration with JRugged JMX information located at our [[HypericMonitoring]] page.
+Check out our new contribution to the project, documentation and configuration files for Hyperic integration with JRugged JMX information located at our [[Hyperic Monitoring]] page.
