@@ -10,5 +10,6 @@ A short compendium of examples of how to use the tools that jrugged provides.
 * [[Spring Namespace Example]] - Simplified JRugged Spring Configuration allows you to add a jrugged namespace to your spring configuration greatly simplifying JRugged's use in your spring projects.
 * [[Spring Annotation driven Performance Monitors]] - How to utilize the annotations that are provided in the jrugged-aspects module.  
 * [[Running Example App]] - Explains how to get the jrugged code and execute an example application that runs.
+* [[Percentage Failure Interpreter Example]] - Using a combination of jrugged abilities to create a circuit breaker that trips based on percentage of failed requests rather than a tolerance window of failures per unit time.
 * [[Performance Monitor Filter]] -  This class is a standard Servlet filter that can be configured in web.xml to wrap all request handling in a [http://jrugged.s3.amazonaws.com/jrugged-core-2.2.0/apidocs/org/fishwife/jrugged/PerformanceMonitor.html org.fishwife.jrugged.PerformanceMonitor] class.
 * [[CircuitBreaker Exception Mapper]] - An example of how to utilize the exception mapping capability contained within a [http://jrugged.s3.amazonaws.com/jrugged-core-2.2.0/apidocs/org/fishwife/jrugged/CircuitBreaker.html org.fishwife.jrugged.CircuitBreaker].
