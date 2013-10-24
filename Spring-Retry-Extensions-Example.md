@@ -64,7 +64,7 @@ The built in SimpleRetryPolicy is geared around classifying exceptions based on 
             <constructor-arg ref="exceptionClassifier" />
         </bean>
 
-We also provide a Classifier instance which is based on a Google Guava predicate, allowing you plug in any classification logic you want via an instance of Predicate<Throwable,Boolean>.  You can then check the error messages, sql error codes, or any other field on the exception you'd like in order to determine if the operation is retryable.
+We also provide a Classifier instance which is based on a Google Guava predicate, allowing you to plug in any classification logic you want via an instance of Predicate<Throwable,Boolean>.  You can then check the error messages, sql error codes, or any other field on the exception you'd like. This allows you to determine if the operation is retry-able.
 
         <bean id="exceptionClassifier" class="org.fishwife.jrugged.spring.retry.PredicateBinaryExceptionClassifier">
             <constructor-arg ref="exceptionPredicate" />
